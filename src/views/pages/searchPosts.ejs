@@ -1,0 +1,49 @@
+<%- include('../partials/header') %>
+
+<h1>Search</h1>
+
+<div class="search">
+    <section>
+        <form method="GET" action="/search">
+            <label for="query">Key word(s):</label><br>
+            <input type="text" name="query" id="query" placeholder="Search posts..." value="<%= query %>" autocomplete="off">
+            <label for="category">Choose post category:</label><br>
+            <select name="category" id="category">
+                <option value="">All</option>
+                <option value="balance" <%= category === 'balance' ? 'selected' : '' %>>Balance</option>
+                <option value="bug" <%= category === 'bug' ? 'selected' : '' %>>Bug Report</option>
+                <option value="ideas" <%= category === 'ideas' ? 'selected' : '' %>>Ideas</option>
+                <option value="offtopic" <%= category === 'offtopic' ? 'selected' : '' %>>Offtopic</option>
+                <option value="card-concept" <%= category === 'card-concept' ? 'selected' : '' %>>Card Concept</option>
+            </select>
+            <label for="author">Find by author:</label><br>
+            <input type="text" name="author" id="author" placeholder="Find by author" value="<%= author %>" autocomplete="off"/>
+            <label for="sort">Sort by:</label><br>
+            <select name="sort" id="sort">
+                <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Date: newest</option>
+                <option value="oldest" <%= sort === 'oldest' ? 'selected' : '' %>>Date: oldest</option>
+                <option value="title_asc" <%= sort === 'title_asc' ? 'selected' : '' %>>Title: A–Z</option>
+                <option value="title_desc" <%= sort === 'title_desc' ? 'selected' : '' %>>Title: Z–A</option>
+            </select>
+            <button type="submit">Search</button>
+        </form>
+    </section>
+
+    <section class="results">
+        <% posts.forEach(function(post) { %>
+            <form action="/post/<%= post._id %>" method="GET">
+                <button type="submit">
+                    <h3><%= post.title %></h3>
+                    <a><%= post.authorName %> | <%= post.category %></a>
+                    <p><%= post.formattedDate %></p>
+                </button>
+            </form>
+        <% }); %>
+
+        <% if (posts.length === 0) { %>
+            <p>No posts to show</p>
+        <% } %>
+    </section>
+</div>
+
+<%- include('../partials/footer') %>

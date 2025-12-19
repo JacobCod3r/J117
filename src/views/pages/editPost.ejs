@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+
+<div class="content">
+    <h1>Edit post</h1>
+
+    <% if (error) { %>
+        <p class="error"><%= error %></p>
+    <% } %>
+
+    <form method="POST" action="/post/<%= post._id %>/edit" class="postEdit">
+        <label for="title">Name of the post</label><br>
+        <input type="text" name="title" id="title" value="<%= post.title %>" required placeholder="Name of the post">
+
+        <label for="category">Choose post category</label><br>
+        <select name="category" id="category" required>
+            <option value="balance" <%= post.category === 'balance' ? 'selected' : '' %>>Balance</option>
+            <option value="bug" <%= post.category === 'bug' ? 'selected' : '' %>>Bug</option>
+            <option value="ideas" <%= post.category === 'ideas' ? 'selected' : '' %>>Ideas</option>
+            <option value="offtopic" <%= post.category === 'offtopic' ? 'selected' : '' %>>Offtopic</option>
+            <option value="card-concept" <%= post.category === 'card-concept' ? 'selected' : '' %>>Card Concept</option>
+        </select>
+
+        <label for="content">Content of the post</label><br>
+        <textarea name="content" id="content" rows="8" required placeholder="Content of the post"><%= post.content %></textarea>
+
+        <button type="submit">Save changes</button>
+    </form>
+</div>
+
+<%- include('../partials/footer') %>

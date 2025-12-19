@@ -1,0 +1,17 @@
+MongoDB – Docker setup
+
+Create MongoDB container (first run):
+docker run -d --name mongo -p 27017:27017 mongo:6.0
+
+Start existing container:
+docker start mongo
+
+Port:
+27017 (host) -> 27017 (container)
+
+Database:
+FracturedRunes_Forum
+
+Authentication:
+MongoDB runs without authentication.
+No username or password is required.

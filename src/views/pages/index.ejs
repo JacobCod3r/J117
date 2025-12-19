@@ -1,0 +1,34 @@
+<%- include('../partials/header')  %>
+
+<h1>Good to see you with us!</h1>
+
+<h1>Recent posts</h1>
+<div class="recentPosts">
+    <% posts.forEach(function(post) { %>
+        <form action="/post/<%= post._id %>" method="GET">
+            <button type="submit">
+                <h3><%= post.title %></h3>
+                <p><%= post.formattedDate %></p>
+            </button>
+        </form>
+    <% }); %>
+
+    <% if (posts.length === 0) { %>
+        <p>No posts to show</p>
+    <% } else { %>
+        <form action="/search" method="GET" class="findMore">
+            <button type="submit">Find more</button>
+        </form>
+    <% } %>
+</div>
+<br><br>
+<% if (currentUser) { %>
+    <form action="/createPost" method="GET">
+        <button type="submit">
+            <h2>Do you want to write about something?<br>Write a post!</h2>
+        </button>
+    </form>
+<% } %>
+<br>
+
+<%- include('../partials/footer')  %>

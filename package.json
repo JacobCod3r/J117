@@ -1,0 +1,20 @@
+{
+  "name": "fractured-runes-forum",
+  "version": "1.0.0",
+  "description": "Forum application for the game Fractured Runes built with Node.js, Express, EJS and MongoDB.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "keywords": [],
+  "author": "JacobCod3r",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "express-session": "^1.18.2",
+    "mongodb": "^7.0.0"
+  },
+  "type": "commonjs"
+}

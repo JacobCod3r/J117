@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+
+<h1><%= post.title %></h1>
+<h3><%= post.authorName %> | <%= post.category %></h3>
+<h3><%= post.formattedDate %></h3>
+<p class="postContent"><%= post.content %></p>
+
+<% if (currentUser && currentUser.id === post.authorId.toString()) { %>
+    <form action="/post/<%= post._id %>/edit" method="GET">
+        <button type="submit">
+            Edit
+        </button>
+    </form>
+    <br>
+<% } %>
+
+<% if (currentUser && (currentUser.id === post.authorId.toString() || currentUser.role === 'admin')) { %>
+    <form action="/post/<%= post._id %>/delete" method="POST">
+        <button type="submit" onclick="return confirm('Are you sure?')">
+            Delete
+        </button>
+    </form>
+<% } %>
+
+<%- include('../partials/footer') %>

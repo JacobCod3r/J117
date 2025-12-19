@@ -1,0 +1,56 @@
+<%- include('../partials/header') %>
+
+<div class="content">
+    <h1>Account</h1>
+
+    <% if (error) { %>
+        <p class="error"><%= error %></p>
+    <% } %>
+
+    <div class="accountAccess">
+        <section>
+            <h2>Sign in</h2>
+            <form method="POST" action="/login">
+                <div>
+                    <label>Username</label><br>
+                    <input type="text" name="username" placeholder="Username" required autocomplete="off">
+                </div>
+
+                <div>
+                    <label>Password</label><br>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+
+                <div>
+                    <button type="submit">Sign in</button>
+                </div>
+            </form>
+        </section>
+
+        <section>
+            <h2>Sign up</h2>
+            <form method="POST" action="/register">
+                <div>
+                    <label>Username</label><br>
+                    <input type="text" name="username" placeholder="Username" required autocomplete="off">
+                </div>
+
+                <div>
+                    <label>Password</label><br>
+                    <input type="password" name="password" placeholder="New password" required>
+                </div>
+
+                <div>
+                    <label>Repeat password</label><br>
+                    <input type="password" name="passwordConfirm" placeholder="Repeat password" required>
+                </div>
+
+                <div>
+                    <button type="submit">Sign up</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

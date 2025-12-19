@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pl">
+    <head>
+        <meta charset="UTF-8">
+        <title>Fractured Runes Forums</title>
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+        <header>
+            <img src="/img/header.png" alt="Fractured Runes Forum"/>
+            <div class="navigation">
+                <nav>
+                    <a href="/">Home</a>
+                    <a href="/search">Search</a>
+
+                    <% if (currentUser) { %>
+                        <a href="/createPost">Create</a>
+                    <% } %>
+
+                    <% if (!currentUser) { %>
+                        <a href="/accountAccess">Sign in</a>
+                        <a href="/accountAccess">Sign up</a>
+                    <% } %>
+                </nav>
+
+                <div class="accountView">
+                    <% if (currentUser) { %>
+                        <span>Logged in as <%= currentUser.username %></span>
+                        <% if (currentUser.role === 'admin') { %>
+                            <div class="accountRole">Admin</div>
+                        <% } %>
+                        <form action="/logout" method="POST">
+                            <button type="submit">Logout</button>
+                        </form>
+                    <% } %>
+                </div>
+            </div>
+
+        </header>
+        <main class="content">
